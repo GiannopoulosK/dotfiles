@@ -1,0 +1,26 @@
+# Dependencies
+#
+# Managed with uv: `uv add <pkg>` / `uv add --dev <pkg>`, or edit the lists
+# below and run `uv lock`. Direct dependencies are pinned exactly so every
+# upgrade is a deliberate edit; uv.lock pins (with hashes) everything they
+# pull in.
+
+[project]
+name = "PROJECT_NAME"
+version = "0.0.0"
+requires-python = "==3.13.*"
+dependencies = []
+
+[dependency-groups]
+# Testing / linting. Installed by default with `uv sync`;
+# production images use `uv sync --no-dev`.
+dev = []
+
+[tool.uv]
+# This is an application, not a library: never build or install it as a package.
+package = false
+required-version = ">=0.13.10"
+# `uv add` writes `==x.y.z` instead of `>=x.y.z`.
+add-bounds = "exact"
+# Supply-chain cooldown: ignore releases younger than 7 days when resolving.
+exclude-newer = "7 days"
