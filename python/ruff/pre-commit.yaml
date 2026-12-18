@@ -1,0 +1,12 @@
+# Hooks for the `repo: local` entry of .pre-commit-config.yaml.
+# They run ruff from the project venv: the exact version pinned in pyproject.toml.
+- id: ruff-check
+  name: ruff check
+  entry: uv run ruff check --fix
+  language: system
+  types_or: [python, pyi]
+- id: ruff-format
+  name: ruff format
+  entry: uv run ruff format
+  language: system
+  types_or: [python, pyi]

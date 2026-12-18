@@ -1,0 +1,67 @@
+# dev-deps: ruff
+
+# Ruff
+#
+# Also linked to ~/.config/ruff/pyproject.toml, the fallback for files outside
+# any project. target-version is not set: in a project ruff reads it from
+# requires-python.
+
+[tool.ruff]
+line-length = 88
+# Added to ruff's default excludes (.git, .venv, build, dist, caches, ...).
+extend-exclude = ["docs"]
+
+[tool.ruff.lint]
+select = [
+    "E",    # pycodestyle errors
+    "W",    # pycodestyle warnings
+    "F",    # pyflakes
+    "C90",  # mccabe complexity
+    "I",    # isort
+    "N",    # pep8-naming
+    "B",    # bugbear
+    "A",    # builtins shadowing
+    "C4",   # comprehensions
+    "T10",  # debugger calls
+    "SIM",  # simplify
+    "UP",   # pyupgrade
+    # "D",   # docstrings
+    # "ERA", # commented-out code
+    # "RUF",
+]
+ignore = [
+    "E501",  # line length is the formatter's job
+    "B008",  # function calls in argument defaults
+    "B904",  # raise ... from inside except
+    "B905",  # zip() without strict=
+]
+fixable = ["ALL"]
+unfixable = []
+
+# Allow unused variables when underscore-prefixed.
+dummy-variable-rgx = "^(_+|(_+[a-zA-Z0-9_]*[a-zA-Z0-9]+?))$"
+
+[tool.ruff.lint.per-file-ignores]
+"__init__.py" = ["F401"]
+
+[tool.ruff.lint.mccabe]
+max-complexity = 10
+
+[tool.ruff.lint.pep8-naming]
+classmethod-decorators = [
+    "classmethod",
+    "validator",
+    "root_validator",
+    "computed_field",
+]
+
+[tool.ruff.lint.isort]
+combine-as-imports = true
+force-wrap-aliases = true
+split-on-trailing-comma = true
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+skip-magic-trailing-comma = false
+line-ending = "auto"
