@@ -1,0 +1,7 @@
+# Hooks for the `repo: local` entry of .pre-commit-config.yaml.
+- id: bandit
+  name: bandit
+  entry: uv run bandit -q -c pyproject.toml
+  language: system
+  types: [python]
+  exclude: ^tests/

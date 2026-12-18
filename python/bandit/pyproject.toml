@@ -1,0 +1,14 @@
+# dev-deps: bandit[toml]
+
+# Bandit
+#
+# Run with: uv run bandit -c pyproject.toml -r .
+
+[tool.bandit]
+exclude_dirs = [".venv", "tests", "docs", "build", "dist"]
+skips = [
+    "B105",  # hardcoded password string; false positives for cache keys/error messages
+    "B201",  # Flask with debug=True
+    "B301",  # pickle module implication warning
+    "B403",  # pickle module implication warning
+]
