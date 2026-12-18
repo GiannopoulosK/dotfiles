@@ -1,0 +1,14 @@
+# dev-deps: pytest pytest-timeout
+
+# Pytest
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v -s --maxfail=5 --disable-warnings"
+timeout = 180
+console_output_style = "classic"
+filterwarnings = [
+    "ignore::DeprecationWarning",
+    "ignore::UserWarning",
+]
+pythonpath = ["."]
