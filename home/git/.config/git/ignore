@@ -1,0 +1,21 @@
+# Global gitignore: git reads ~/.config/git/ignore in every repo.
+# Only files your own machine and editors create. Anything a project itself
+# produces (.venv/, __pycache__/, .env, build output) belongs in that
+# project's .gitignore, so it is ignored for everyone who clones it.
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Safety net, the one exception to the rule above: a committed secret is much
+# worse than a committed venv, so block env files in every repo.
+.env
+.env.*
+!.env.example
