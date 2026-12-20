@@ -1,3 +1,9 @@
+# Setup on a new machine. oh-my-zsh is required; any tool below that isn't
+# installed is skipped.
+#   sudo dnf install zsh fzf zoxide zsh-autosuggestions zsh-syntax-highlighting
+#   sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --keep-zshrc
+#   git clone --depth=1 https://github.com/romkatv/powerlevel10k.git ~/.oh-my-zsh/custom/themes/powerlevel10k
+
 # Powerlevel10k instant prompt. Keep at the top: nothing above it may print.
 if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
