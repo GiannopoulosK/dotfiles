@@ -1,0 +1,7 @@
+# Checks for this repo. It is public: nothing secret or private may land here.
+# Set up once per clone: pre-commit install
+repos:
+  - repo: https://github.com/gitleaks/gitleaks
+    rev: v8.30.1
+    hooks:
+      - id: gitleaks   # rules: .gitleaks.toml

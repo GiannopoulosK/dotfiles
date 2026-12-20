@@ -1,0 +1,15 @@
+# Gitleaks rules for this repo: the default secret rules, plus IP addresses.
+# Hosts and their addresses belong in local files outside the repo
+# (e.g. ~/.ssh/config.d/), never in this public repo.
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "ipv4-address"
+description = "IPv4 address: keep hosts out of this public repo"
+regex = '''\b(?:(?:25[0-5]|2[0-4]\d|1?\d?\d)\.){3}(?:25[0-5]|2[0-4]\d|1?\d?\d)\b'''
+
+[[rules.allowlists]]
+description = "Loopback and wildcard addresses"
+regexes = ['''^(?:127\.0\.0\.1|0\.0\.0\.0)$''']
