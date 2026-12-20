@@ -39,7 +39,11 @@ if ((${#packages[@]})); then
     # Stow refuses to overwrite real files; it reports a conflict instead.
     # Move the existing file into the package (or delete it), then rerun.
     stow "${flags[@]}" "${packages[@]}"
-    echo "Linked: ${packages[*]}"
+    if $dry_run; then
+        echo "Would link: ${packages[*]}"
+    else
+        echo "Linked: ${packages[*]}"
+    fi
 fi
 
 # One symlink per skill (not the whole folder), so skills that live only on
@@ -51,6 +55,7 @@ if $link_skills; then
             skill=${skill%/}
             dest="$target/${skill##*/}"
             if [[ -L "$dest" && "$(readlink "$dest")" == "$skill" ]]; then
+                echo "already linked $dest"
                 continue
             elif [[ -e "$dest" && ! -L "$dest" ]]; then
                 echo "CONFLICT: $dest exists and is not a symlink; move it into skills/ or delete it" >&2
