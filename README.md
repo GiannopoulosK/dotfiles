@@ -22,7 +22,8 @@ install.sh         links home/* into $HOME and skills/* into the agents' folders
 ```
 
 **This repo is public.** A pre-commit hook runs gitleaks on every commit and
-blocks secrets and IP addresses. Turn it on once per clone:
+blocks secrets and IP addresses, and a GitHub Action scans the whole history on
+every push. Turn the hook on once per clone:
 
 ```bash
 pre-commit install
