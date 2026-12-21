@@ -1,13 +1,7 @@
 # Setup on a new machine. oh-my-zsh is required; any tool below that isn't
 # installed is skipped.
-#   sudo dnf install zsh fzf zoxide zsh-autosuggestions zsh-syntax-highlighting
+#   sudo dnf install zsh fzf zoxide starship zsh-autosuggestions zsh-syntax-highlighting
 #   sh -c "$(curl -fsSL https://raw.githubusercontent.com/ohmyzsh/ohmyzsh/master/tools/install.sh)" "" --keep-zshrc
-#   git clone --depth=1 https://github.com/romkatv/powerlevel10k.git ~/.oh-my-zsh/custom/themes/powerlevel10k
-
-# Powerlevel10k instant prompt. Keep at the top: nothing above it may print.
-if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
-  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
-fi
 
 # PATH: set before anything below runs a tool. -U drops duplicates.
 typeset -U path
@@ -15,7 +9,7 @@ path=("$HOME/.local/bin" "$HOME/.npm-global/bin" $path)
 
 # oh-my-zsh
 export ZSH="$HOME/.oh-my-zsh"
-ZSH_THEME="powerlevel10k/powerlevel10k"
+ZSH_THEME=""  # the prompt is starship, set up below
 HYPHEN_INSENSITIVE="true"
 zstyle ':omz:update' mode reminder
 plugins=(sudo history)  # git aliases are defined below
@@ -64,8 +58,8 @@ mkcd() {
   mkdir -p -- "$1" && cd -- "$1"
 }
 
-# Prompt config (run `p10k configure` to regenerate)
-[[ -r ~/.p10k.zsh ]] && source ~/.p10k.zsh
+# Prompt: starship, configured in ~/.config/starship.toml
+(( $+commands[starship] )) && eval "$(starship init zsh)"
 
 # Fedora packages: zsh-autosuggestions, zsh-syntax-highlighting.
 # Syntax highlighting must be the very last thing sourced.
