@@ -77,6 +77,7 @@ register_claude_hook() {
 if [[ " ${packages[*]} " == *" claude "* ]]; then
     if command -v jq >/dev/null; then
         # Sets the "Last Modified:" line of .repo_state/*.txt after Claude edits them.
+        # shellcheck disable=SC2016  # $HOME must reach settings.json unexpanded
         register_claude_hook PostToolUse 'Edit|Write|MultiEdit' \
             '"$HOME/.claude/hooks/repo-state-stamp.sh" 2>/dev/null || true'
     else

@@ -15,7 +15,9 @@ esac
 
 stamp="Last Modified: $(date '+%Y-%m-%d %H:%M')"
 
-if head -n 1 -- "$file" | grep -qi '^Last Modified:'; then
+first=""
+IFS= read -r first <"$file" || true
+if [[ ${first,,} == "last modified:"* ]]; then
     sed -i "1s/.*/$stamp/" -- "$file"
 else
     sed -i "1i $stamp\n" -- "$file"
