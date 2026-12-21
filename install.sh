@@ -5,6 +5,7 @@
 #   ./install.sh ruff git       link only these packages
 #   ./install.sh skills         link only the skills
 #   ./install.sh -n [...]       dry run (show what would happen)
+# Linking the claude package also registers its hooks in ~/.claude/settings.json.
 set -euo pipefail
 
 cd "$(dirname "$(readlink -f "$0")")"
@@ -43,6 +44,43 @@ if ((${#packages[@]})); then
         echo "Would link: ${packages[*]}"
     else
         echo "Linked: ${packages[*]}"
+    fi
+fi
+
+# Claude Code hooks. ~/.claude/settings.json stays out of this repo (it holds
+# machine-specific settings), so instead of linking it, add each hook entry
+# to it. Entries already there are left alone; nothing else in it changes.
+register_claude_hook() {
+    local event=$1 matcher=$2 command=$3
+    local settings="$HOME/.claude/settings.json"
+    if [[ -f "$settings" ]] && jq -e --arg e "$event" --arg c "$command" \
+        '.hooks[$e][]?.hooks[]? | select(.command == $c)' "$settings" >/dev/null; then
+        echo "already registered hook: $event $matcher"
+        return
+    fi
+    if $dry_run; then
+        echo "would register hook: $event $matcher -> $command"
+        return
+    fi
+    mkdir -p "${settings%/*}"
+    [[ -s "$settings" ]] || echo '{}' >"$settings"
+    local tmp
+    tmp=$(mktemp)
+    jq --arg e "$event" --arg m "$matcher" --arg c "$command" \
+        '.hooks[$e] += [{matcher: $m, hooks: [{type: "command", command: $c, timeout: 10}]}]' \
+        "$settings" >"$tmp"
+    cat "$tmp" >"$settings"  # write in place: keeps the file's permissions
+    rm -f "$tmp"
+    echo "registered hook: $event $matcher"
+}
+
+if [[ " ${packages[*]} " == *" claude "* ]]; then
+    if command -v jq >/dev/null; then
+        # Sets the "Last Modified:" line of .repo_state/*.txt after Claude edits them.
+        register_claude_hook PostToolUse 'Edit|Write|MultiEdit' \
+            '"$HOME/.claude/hooks/repo-state-stamp.sh" 2>/dev/null || true'
+    else
+        echo "jq not found, so Claude hooks were not registered. Install it: sudo dnf install jq" >&2
     fi
 fi
 
