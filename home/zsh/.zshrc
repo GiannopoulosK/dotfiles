@@ -87,11 +87,6 @@ alias ll='ls -lh'
 alias md='mkdir -p'
 alias grep='grep --color=auto --exclude-dir={.git,.venv,venv,node_modules,.idea}'
 
-# nvm (inactive until nvm is installed)
-export NVM_DIR="$HOME/.nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
-[ -s "$NVM_DIR/bash_completion" ] && \. "$NVM_DIR/bash_completion"
-
 # Tools. Each line is skipped when the tool isn't installed.
 (( $+commands[fzf] ))      && source <(fzf --zsh)              # Ctrl+R history, Ctrl+T files, Alt+C cd
 (( $+commands[zoxide] ))   && eval "$(zoxide init zsh)"        # z <dir>
