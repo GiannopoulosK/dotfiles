@@ -1,21 +1,74 @@
-# Global gitignore: git reads ~/.config/git/ignore in every repo.
+# Global gitignore (core.excludesFile): git reads ~/.config/git/ignore in
+# every repo.
 # Only files your own machine and editors create. Anything a project itself
-# produces (.venv/, __pycache__/, .env, build output) belongs in that
-# project's .gitignore, so it is ignored for everyone who clones it.
+# produces (.venv/, __pycache__/, build output) belongs in that project's
+# .gitignore, so it is ignored for everyone who clones it.
+# Files already tracked are not affected; this only hides new ones.
 
-# OS
-.DS_Store
-Thumbs.db
-
-# Editors
-.idea/
-.vscode/
-*.swp
-*.swo
+# --- Linux ------------------------------------------------------------------
 *~
+.directory
+.fuse_hidden*
+.nfs*
+.Trash-*
 
-# Safety net, the one exception to the rule above: a committed secret is much
-# worse than a committed venv, so block env files in every repo.
+# --- macOS ------------------------------------------------------------------
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+.fseventsd
+
+# --- Windows ----------------------------------------------------------------
+Thumbs.db
+ehthumbs.db
+desktop.ini
+$RECYCLE.BIN/
+
+# --- Editors and IDEs -------------------------------------------------------
+# VS Code: settings a project means to share can still be committed with
+# `git add -f`; once tracked, this file no longer hides them.
+.vscode/
+.history/
+*.code-workspace
+
+# JetBrains (PyCharm, IntelliJ, DataGrip, ...)
+.idea/
+.fleet/
+
+# Vim / Neovim
+[._]*.s[a-v][a-z]
+[._]*.sw[a-p]
+[._]s[a-v][a-z]
+[._]sw[a-p]
+Session.vim
+.netrwhist
+
+# Emacs
+\#*\#
+.\#*
+
+# Sublime Text
+*.sublime-workspace
+
+# --- AI coding agents -------------------------------------------------------
+# Personal, per-machine files. The shared ones (.claude/settings.json,
+# CLAUDE.md) are meant to be committed.
+**/.claude/settings.local.json
+CLAUDE.local.md
+
+# --- Personal notes ---------------------------------------------------------
+# My per-repo to-do files (features.txt, bugs.txt). Never committed.
+.repo_state/
+
+# --- Safety net -------------------------------------------------------------
+# The one exception to the rule at the top: a committed secret is much worse
+# than a committed venv, so block env files in every repo. Templates with
+# placeholder values stay committable.
 .env
 .env.*
 !.env.example
+!.env.sample
+!.env.template

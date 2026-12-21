@@ -7,6 +7,85 @@
 [init]
 	defaultBranch = main
 
+[core]
+	# The default location, written out so it is easy to find.
+	excludesFile = ~/.config/git/ignore
+	pager = delta
+
+# --- Pull, rebase, merge ----------------------------------------------------
+
+[pull]
+	rebase = true
+
+[rebase]
+	# Stash uncommitted changes before a rebase and restore them after.
+	autoStash = true
+	# Move fixup!/squash! commits (git commit --fixup) into place.
+	autosquash = true
+
+[merge]
+	# Show the common ancestor in conflict markers too.
+	conflictstyle = zdiff3
+
+[rerere]
+	# Remember how a conflict was resolved and reuse it next time.
+	enabled = true
+	autoupdate = true
+
+# --- Push, fetch ------------------------------------------------------------
+
+[push]
+	default = simple
+	# First push of a new branch sets its upstream; no -u needed.
+	autoSetupRemote = true
+
+[fetch]
+	# Drop remote-tracking branches that were deleted on the remote.
+	prune = true
+	fsckObjects = true
+
+# Check objects for corruption as they come in or go out.
+[transfer]
+	fsckObjects = true
+[receive]
+	fsckObjects = true
+
+# --- Commit, diff -----------------------------------------------------------
+
+[commit]
+	# Show the diff below the message in the editor.
+	verbose = true
+
+[diff]
+	algorithm = histogram
+	colorMoved = plain
+	# i/ w/ c/ (index, worktree, commit) instead of a/ b/.
+	mnemonicPrefix = true
+	renames = true
+
+# --- Listing ----------------------------------------------------------------
+
+[column]
+	ui = auto
+
+[branch]
+	sort = -committerdate
+
+[tag]
+	sort = version:refname
+
+# --- delta (pager) ----------------------------------------------------------
+
+[interactive]
+	diffFilter = delta --color-only
+
+[delta]
+	# n / N jump between files in a diff.
+	navigate = true
+	line-numbers = true
+
+# --- Identities -------------------------------------------------------------
+
 # Work identity for Azure DevOps repos. These must stay below [user]: git
 # applies settings in order, so whatever comes later wins.
 # ~/.config/git/azure is not in this repo; it holds the work email.
