@@ -35,6 +35,8 @@ export NVM_DIR="$HOME/.nvm"
 
 # Git
 alias gs='git status'
+alias gst='git status -sb'
+alias gf='git fetch'                 # prunes too: fetch.prune is on in git config
 alias ga='git add'
 alias gaa='git add --all'
 alias gc='git commit'
@@ -47,6 +49,10 @@ alias gb='git branch'
 alias gd='git diff'
 alias gds='git diff --staged'
 alias gl='git log --oneline --graph --decorate --all'
+alias gca='git commit --amend'
+alias gfix='git commit --fixup'      # gfix <commit>, then gri <commit>~ squashes it in
+alias gri='git rebase -i'
+alias glast='git log -1 HEAD'
 alias gunstage='git restore --staged'
 alias gundo='git reset --soft HEAD~1'
 
