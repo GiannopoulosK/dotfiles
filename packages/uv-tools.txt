@@ -1,0 +1,2 @@
+# Python command-line tools, each in its own environment: uv tool install <name>
+ruff

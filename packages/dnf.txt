@@ -1,0 +1,48 @@
+# Fedora packages that bootstrap.sh installs: what I use, not everything
+# installed. One per line; # starts a comment. Packages from third-party
+# repos say which; bootstrap.sh adds those repos first.
+
+# Shell
+zsh
+zsh-autosuggestions
+zsh-syntax-highlighting
+starship                 # copr atim/starship
+fzf                      # Ctrl+R history; teleproj's picker
+stow                     # install.sh
+jq                       # install.sh (Claude hooks)
+
+# Git
+git
+git-delta
+gh
+
+# Development
+make
+gcc                      # linker for Rust
+rust
+cargo
+rustfmt
+clippy
+uv
+pre-commit
+
+# Apps
+code                     # Microsoft's VS Code repo
+google-chrome-stable     # Google's repo, from fedora-workstation-repositories
+
+# Docker, from Docker's repo (not Fedora's moby-engine)
+docker-ce
+docker-ce-cli
+containerd.io
+docker-buildx-plugin
+docker-compose-plugin
+
+# GNOME
+gnome-shell-extension-appindicator   # tray icons
+
+# Video codecs and hardware video decoding, for browsers and video players.
+# ffmpeg and mesa-va-drivers-freeworld come from RPM Fusion and replace
+# Fedora's ffmpeg-free and mesa-va-drivers.
+ffmpeg
+mesa-va-drivers-freeworld
+libva-intel-media-driver # Intel GPUs
