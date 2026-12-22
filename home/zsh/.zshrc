@@ -1,5 +1,5 @@
-# Setup on a new machine. Any tool below that isn't installed is skipped.
-#   sudo dnf install zsh fzf zoxide starship zsh-autosuggestions zsh-syntax-highlighting
+# Setup on a new machine: bootstrap.sh in the dotfiles repo installs what this uses.
+# Any tool below that isn't installed is skipped.
 
 # PATH: set before anything below runs a tool. -U drops duplicates.
 typeset -U path
@@ -89,7 +89,6 @@ alias grep='grep --color=auto --exclude-dir={.git,.venv,venv,node_modules,.idea}
 
 # Tools. Each line is skipped when the tool isn't installed.
 (( $+commands[fzf] ))      && source <(fzf --zsh)              # Ctrl+R history, Ctrl+T files, Alt+C cd
-(( $+commands[zoxide] ))   && eval "$(zoxide init zsh)"        # z <dir>
 (( $+commands[teleproj] )) && eval "$(teleproj init zsh)"
 # Angular CLI completion. `ng completion script` takes about 0.5 s (it starts
 # Node), so its output is cached and rebuilt only when the CLI is updated.
